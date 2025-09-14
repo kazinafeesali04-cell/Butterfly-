@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Butterfly Message</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b81;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,107,129,0.06), transparent 15%),
+        linear-gradient(180deg,#071018 0%, #081426 100%);
+      color:#e6eef6;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .butter{
+      font-size:42px;
+      transform: translateY(-2px);
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.6));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%{transform: translateY(-2px) rotate(-6deg)}
+      50%{transform: translateY(6px) rotate(6deg)}
+      100%{transform: translateY(-2px) rotate(-6deg)}
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.4px;
+    }
+    p.lead{
+      margin:16px 0 12px;
+      font-size:18px;
+      color:var(--muted);
+    }
+
+    .message{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:10px;
+      padding:18px;
+      border:1px solid var(--glass);
+      font-size:16px;
+      line-height:1.6;
+      color:#cfe7ff;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:18px;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .greet{
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#ffd6e0;
+    }
+
+    .credit{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .btn{
+      background: linear-gradient(90deg,var(--accent), #ff8fa0);
+      border:none;
+      color:white;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(255,107,129,0.18);
+    }
+
+    @media (max-width:420px){
+      .butter{font-size:36px}
+      .card{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header class="header">
+      <div class="butter" aria-hidden>🦋</div>
+      <div>
+        <h1>Butterfly Message</h1>
+        <div class="lead">A small friendly HTML page — simple and sweet.</div>
+      </div>
+    </header>
+
+    <section class="message" aria-label="message content">
+      <!-- এখানে তুমি ইচ্ছে করলে নিজের কন্টেন্ট বদলে নিতে পারো -->
+      <p style="margin:0 0 10px;">
+        <strong>butter fly kaise ho</strong>
+      </p>
+
+      <p style="margin:0 0 8px;">
+        Apse milke accha laga 🤜🏻🤛🏻
+      </p>
+
+      <p style="margin:0;color:var(--muted);font-size:14px;">
+        Little note: এই পেইজটা দেখতে হলে ফাইলটি ব্রাউজারে খুলে দেখো — কোনো সার্ভার লাগবে না।
+      </p>
+    </section>
+
+    <div class="footer" style="margin-top:16px;">
+      <div class="greet">Thanks! <span title="handshake">🤝</span></div>
+      <div class="credit">Created by nafees</div>
+      <button class="btn" onclick="copyText()">Copy message</button>
+    </div>
+  </main>
+
+  <script>
+    function copyText(){
+      const text = `butter fly kaise ho\nApse milke accha laga 🤜🏻🤛🏻\n\nCreated by nafees`;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(()=> {
+          alert('Message copied to clipboard ✨');
+        }).catch(()=> alert('Unable to copy'));
+      } else {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position='fixed'; ta.style.left='-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); alert('Message copied to clipboard ✨'); }
+        catch(e){ alert('Copy failed'); }
+        ta.remove();
+      }
+    }
+  </script>
+</body>
+</html>
